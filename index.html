@@ -44,14 +44,17 @@ img {display:block;max-width:100%;height:auto}
 .footer-inner .brand {width:183px}
 .drawer-top .brand {width:200px;max-width:calc(100% - 56px)}
 .navline {border-block:1px solid var(--line)}
-.nav-inner {position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px}
+.nav-inner {--side:clamp(100px,9vw,144px);position:relative;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);align-items:center;height:56px}
 .nav-button {display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;position:relative;transition:color .15s ease}
 .menu-button {justify-self:start;gap:.58rem;font-size:.94rem;font-weight:600;min-width:0}
 .menu-button .icon {width:1.44rem;height:1.44rem}
-#sections {height:100%;min-width:0;display:flex;justify-content:safe center;gap:clamp(1.65rem,4vw,4rem);font-size:1rem;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
-#sections a {display:inline-flex;flex:none;align-items:center;position:relative;transition:color .2s}
+#sections {height:100%;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;font-size:clamp(.96rem,1.16vw,1.1rem);font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+#sections::-webkit-scrollbar {display:none}
+#sections a {display:flex;flex:1 0 auto;justify-content:center;padding-inline:clamp(4px,1.1vw,10px);transition:color .2s}
+#sections a:focus-visible {outline-offset:-3px}
+#sections a span {display:flex;align-items:center;position:relative}
 #sections a[aria-current],.nav-button[aria-current],#drawer-nav a[aria-current] {color:var(--blue)}
-#sections a[aria-current]::after {content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;border-radius:1px;background:var(--blue)}
+#sections a[aria-current] span::after {content:"";position:absolute;bottom:0;height:3px;left:0;right:0;border-radius:1px;background:var(--blue)}
 .nav-actions {justify-self:end;display:flex;align-items:center;gap:6px;margin-inline-end:-10px}
 .short-line {width:1px;height:19px;background:var(--line)}
 #saved-dot {position:absolute;top:7px;right:7px;background:var(--teal);width:10px;height:10px;border:1.5px solid #fff;border-radius:50%}
@@ -162,7 +165,23 @@ dialog::backdrop {background:#0c1e32a6}
 .drawer-other .icon {width:21px;height:21px}
 #feedback {visibility:hidden;position:fixed;z-index:20;bottom:1.6rem;left:50%;transform:translate(-50%,.6rem);padding:12px 21px;background:#0d2945;color:white;opacity:0;font-size:.92rem;min-width:max-content;border-radius:8px;pointer-events:none;transition:.2s}
 #feedback.visible {visibility:visible;opacity:1;transform:translate(-50%,0)}
+.whatsapp {
+  --offset:clamp(14px,2vw,30px);
+  position:fixed;z-index:30;right:calc(var(--offset) + env(safe-area-inset-right,0px));bottom:calc(var(--offset) + env(safe-area-inset-bottom,0px));
+  width:clamp(52px,4.2vw,62px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:#17bf61;color:white;box-shadow:0 3px 14px #092b4938,0 1px 3px #092b4929;transition:background .18s,transform .18s;
+}
+.whatsapp svg {width:68%;height:68%}
+.whatsapp:active {transform:scale(.96)}
+@media(max-width:1450px) and (min-width:841px) {
+  .footer-inner {padding-right:60px}
+}
+@media(max-width:840px) {
+  .footer-inner,.drawer-panel {padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  #feedback {bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+}
 @media(hover:hover) {
+  .whatsapp:hover {background:#0ca850;transform:translateY(-2px)}
   #sections a:hover,.nav-button:hover,.recent a:hover h3,.ep-card a:hover h3,#drawer-nav a:hover,.site-footer nav a:hover {color:var(--blue)}
   .ep-card a:hover img,.recent a:hover img {transform:scale(1.045)}
   .lead-link:hover img {transform:scale(1.018)}
@@ -181,9 +200,8 @@ dialog::backdrop {background:#0c1e32a6}
 }
 @media(max-width:980px) {
   .menu-button span {display:none}
-  .nav-inner {grid-template-columns:85px minmax(0,1fr) 85px}
+  .nav-inner {--side:85px}
   .nav-actions {gap:0}
-  #sections {font-size:.96rem}
   .top-stories {grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:22px}
   .lead h1 {font-size:2.2rem}
   .lead {--pad:23px}
@@ -202,9 +220,6 @@ dialog::backdrop {background:#0c1e32a6}
   .recent:last-child a {padding-bottom:13px}
   .recent:last-child {margin-top:0}
   .nav-inner {height:51px}
-  #sections {overflow-x:auto;scrollbar-width:none;position:relative;padding:0 4px}
-  #sections::-webkit-scrollbar {display:none}
-  #sections a[aria-current]::after {bottom:0}
   .nav-actions {background:white}
   .masthead {height:88px}
   .masthead .brand {width:280px}
@@ -217,12 +232,12 @@ dialog::backdrop {background:#0c1e32a6}
   :root {--frame:calc(100% - 36px)}
   .masthead {height:clamp(74px,18vw,88px)}
   .masthead .brand {width:clamp(206px,63vw,264px)}
-  .nav-inner {height:49px;grid-template-columns:76px minmax(0,1fr) 76px}
+  .nav-inner {height:49px;--side:76px}
   .menu-button {min-width:36px;justify-content:start}
   .nav-actions {margin-right:-8px;padding-left:4px;gap:0}
   .nav-actions .nav-button {min-width:38px}
   .nav-button .icon {width:22px;height:22px}
-  #sections {gap:clamp(1rem,3.6vw,1.45rem);font-size:.94rem}
+  #sections {font-size:.94rem}
   .short-line {height:17px}
   main {padding-block:18px 38px}
   .lead {min-height:clamp(400px,104vw,456px);--pad:21px;border-radius:12px}
@@ -265,8 +280,7 @@ dialog::backdrop {background:#0c1e32a6}
   .navline,.nav-inner {display:contents}
   .menu-button {grid-area:1/1;margin-left:clamp(3px,2vw,10px);min-width:42px;justify-content:center}
   .nav-actions {grid-area:1/3;padding:0;margin:0 5px 0 0}
-  #sections {grid-area:2/1/3/-1;height:47px;padding:0 10px;border-block:1px solid var(--line);gap:clamp(12px,5.1vw,28px);font-size:clamp(.83rem,3.85vw,.96rem)}
-  #sections a:focus-visible {outline-offset:-3px}
+  #sections {grid-area:2/1/3/-1;height:47px;padding-inline:1.5vw;border-block:1px solid var(--line);font-size:clamp(.8rem,3.82vw,1rem)}
 }
 @media(max-width:380px) {
   :root {--frame:calc(100% - 26px)}
@@ -280,7 +294,6 @@ dialog::backdrop {background:#0c1e32a6}
   .nav-actions {margin-right:clamp(3px,2vw,10px)}
   .nav-actions .short-line,.nav-actions [href="#guardadas"] {display:none}
   .nav-actions .nav-button {min-width:42px}
-  #sections {gap:4vw}
   .reader-info time .icon {display:none}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -317,10 +330,10 @@ dialog::backdrop {background:#0c1e32a6}
 <div class="wrap nav-inner">
 <button class="nav-button menu-button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><span>Menú</span></button>
 <nav id="sections" aria-label="Secciones principales">
-<a href="#inicio">respirarteGo</a>
-<a href="#respirarte">respirarte</a>
-<a href="#9017">9017</a>
-<a href="#st-peppers">st peppers</a>
+<a href="#inicio"><span>RespirarteGO</span></a>
+<a href="#respirarte"><span>Respirarte</span></a>
+<a href="#9017"><span>9017</span></a>
+<a href="#st-peppers"><span>St Peppers</span></a>
 </nav>
 <div class="nav-actions">
 <a class="nav-button" href="#buscar" aria-label="Buscar noticias" title="Buscar noticias"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></a>
@@ -335,6 +348,11 @@ dialog::backdrop {background:#0c1e32a6}
 </div></footer>
 <dialog id="drawer" aria-label="Menú de navegación"><div class="drawer-panel"><div class="drawer-top"><a class="brand" href="#inicio" aria-label="Respirarte, inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjk5IDQ2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiNyZXNwaXJhcnRlIGdvIj4KICA8dGl0bGU+I3Jlc3BpcmFydGUgZ288L3RpdGxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAiIHkxPSIyMiIgeDI9IjE5MCIgeTI9IjIyIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzU2OThjYiIvPjxzdG9wIG9mZnNldD0iLjQ3IiBzdG9wLWNvbG9yPSIjNDA4NmJlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTk1YTk5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9InIiIGQ9Ik0wIDMzVjEwaDUuM3YzLjdjMS42NS0zIDMuOTUtNC41IDcuMjUtNC4zMmwtLjMgNS45NUM3LjcgMTUuMTUgNS42IDE4IDUuNiAyMi42VjMzeiIvPgogICAgPHBhdGggaWQ9ImUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIyLjkgMjMuNEg1LjZjLjYxIDMuMzEgMy4yNSA1LjM3IDcuMTYgNS4zNyAyLjg1IDAgNC45Ni0xLjE1IDYuNzEtMi44NGwyLjgzIDMuNTVjLTIuMzkgMi42Ny01Ljg3IDQuMDktOS45NyA0LjA5QzQuOTkgMzMuNTcgMCAyOC40MiAwIDIxLjQ3IDAgMTQuNTQgNS4wNCA5LjMzIDExLjgxIDkuMzNjNy4xOSAwIDExLjk5IDUuODggMTEuMDkgMTQuMDdaTTUuNTkgMTkuMzVoMTEuOThjLS40My0zLjE0LTIuNTEtNS4yNS01Ljc3LTUuMjUtMy4xIDAtNS41NiAyLjA0LTYuMjEgNS4yNVoiLz4KICA8L2RlZnM+CiAgPGcgZmlsbD0idXJsKCNibHVlKSI+CiAgICA8cGF0aCBkPSJNMS4yIDE3LjhIMTlNLjIgMjYuMmgxNy45TTguNSA4LjcgNC4xIDMzLjhNMTUuNCA4LjcgMTEgMzMuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTY5OGNiIiBzdHJva2Utd2lkdGg9IjMuMSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjciIgeD0iMjAuMyIgZmlsbD0iIzUwOTRjOCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZSIgeD0iMzIuMSIgZmlsbD0iIzRlOTJjNiIvPgogICAgPHBhdGggZD0iTTcwLjMgMTIuNDEgNjcuNyAxNmMtMS45LTEuMzgtMy42NC0yLjAxLTUuMS0yLjAxLTEuNTggMC0yLjU1LjgzLTIuNTUgMS45NiAwIDEuNTggMS44IDIuMjQgNC44MyAzLjYyIDQuMTYgMS43OSA2LjEgMy44IDYuMSA3LjAzIDAgNC4yNy0zLjM5IDYuOTktOC40OCA2Ljk5LTMuNjkgMC02LjYyLTEuMjQtOC45Ni0zLjg4bDIuOTctMy41NmMxLjg5IDEuODMgMy44NSAyLjgzIDYgMi44MyAxLjg5IDAgMy4wMy0uOTMgMy4wMy0yLjE5IDAtMS40My0xLjA4LTIuMTUtNC43LTMuNzUtNC4zMS0xLjk2LTYuMDYtMy44NS02LjA2LTcuMSAwLTMuOTEgMy4yMS02LjYzIDcuODktNi42MyAzLjMxIDAgNS42NSAxLjEyIDcuNjMgMy4xWiIvPgogICAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzIuOSA0NC41VjEwaDUuMzN2Mi44NGMxLjc4LTIuMzMgNC4zNS0zLjUyIDcuNjItMy41MiA2LjM3IDAgMTEuMTIgNS4xIDExLjEyIDEyLjA3IDAgNy4wMy00Ljc2IDEyLjItMTEuMTMgMTIuMi0zLjEyIDAtNS40OS0xLjIyLTcuMzItMy4yOFY0NC41em01LjM3LTIzYzAgNC4wOSAyLjc2IDYuOTYgNi41NSA2Ljk2IDMuODQgMCA2LjUtMi44NyA2LjUtNi45NiAwLTQuMDctMi42Ni03LjA0LTYuNS03LjA0LTMuNzkgMC02LjU1IDIuOTctNi41NSA3LjA0WiIvPgogICAgPGNpcmNsZSBjeD0iMTAxLjE1IiBjeT0iNC4wMiIgcj0iMy4zMiIvPjxwYXRoIGQ9Ik05OC4zNiAxMGg1LjU5djIzaC01LjU5eiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjciIgeD0iMTA2LjUiIGZpbGw9IiMzMTc4YjIiLz4KICAgIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEzNS41NiAxMGg1LjN2MjNoLTUuM3YtMi44NmMtMS45NCAyLjI3LTQuNDggMy40NC03LjY4IDMuNDQtNi4zOSAwLTExLjA4LTUuMjEtMTEuMDgtMTIuMTMgMC02Ljk4IDQuNjktMTIuMTYgMTEuMDgtMTIuMTYgMy4yMyAwIDUuODMgMS4yMiA3LjY4IDMuNTJabS0xMy4xIDExLjQ2YzAgNC4xMiAyLjYzIDcgNi40NiA3IDMuODIgMCA2LjYtMi45NSA2LjYtN3MtMi43OC03LjAxLTYuNi03LjAxYy0zLjgzIDAtNi40NiAyLjkxLTYuNDYgNy4wMVoiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3IiIHg9IjE0Mi44IiBmaWxsPSIjMjU2YmFhIi8+CiAgICA8cGF0aCBkPSJNMTU0LjYgMTBoMy4zMVYzLjJoNS41OVYxMGg0LjQ2djQuOWgtNC40NnYxMC4zMmMwIDIuMjEuODEgMy4xOCAzLjA5IDMuMTguNDIgMCAuOTItLjA0IDEuNTQtLjE4djQuNzNjLTEuMDcuMzItMi4yMy40Ny0zLjQ1LjQ3LTQuNjggMC02Ljc3LTIuNDctNi43Ny03LjE4VjE0LjloLTMuMzF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMi43KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZSIgeD0iMTY2LjQiIGZpbGw9IiMxOTVkOWMiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzI4NjJhMiIgZD0iTTE5Mi42IDFoOTIuM2M4LjYyIDAgMTMuNTggNS42MiAxMi4wNyAxNC4zNGwtMy4wMSAxNi40MmMtMS43IDguOTgtNi45MSAxMy4xLTE1LjczIDEzLjFIMTkyLjZ6Ii8+CiAgPGcgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAwKSBza2V3WCgtOCkiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICA8cGF0aCBkPSJNMjE5LjcgOS41NGg1LjUydjIxLjc1YzAgNy4wNC00LjUyIDExLjA0LTEyLjIyIDExLjA0LTQuMzMgMC04LjItMS4zOS0xMC45MS00LjFsMi45Mi0zLjY3YzIuMTQgMS45NSA0Ljc3IDMuMDQgNy44NiAzLjA0IDQuMjIgMCA2LjczLTIuMTYgNi43My02LjN2LTIuMjhjLTEuOCAyLjI4LTQuMzUgMy40OS03LjUyIDMuNDktNi4xNSAwLTEwLjg1LTQuODUtMTAuODUtMTEuNzEgMC02Ljc3IDQuNy0xMS43NSAxMC44NS0xMS43NSAzLjI0IDAgNS44OSAxLjIyIDcuNjIgMy40NnptLTEyLjg1IDExLjI1YzAgNC4wMSAyLjY0IDYuODcgNi40OSA2Ljg3czYuNTMtMi44NiA2LjUzLTYuODdjMC00LjAyLTIuNjgtNi45LTYuNTMtNi45cy02LjQ5IDIuODgtNi40OSA2LjlaIi8+CiAgICA8cGF0aCBkPSJNMjI3LjU1IDIwLjljMC02Ljk0IDQuOS0xMS45MSAxMS43Ni0xMS45MSA2Ljg5IDAgMTEuNzggNC45NyAxMS43OCAxMS45MSAwIDYuODEtNC44OSAxMS44OC0xMS43OCAxMS44OC02Ljg2IDAtMTEuNzYtNS4wNy0xMS43Ni0xMS44OHptNS42MiAwYzAgNC4xNSAyLjU0IDcuMDQgNi4xNCA3LjA0IDMuNzIgMCA2LjE0LTIuODkgNi4xNC03LjA0IDAtNC4yLTIuNDItNy4xMi02LjE0LTcuMTItMy42IDAtNi4xNCAyLjkyLTYuMTQgNy4xMloiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0iIzRkZThkYSIgZD0iTTI1Mi4xNiAxNy43NWM5LjM2Ljg2IDE2LjY1IDUuMjUgMTYuNjggMTYuMzZsLTEwLjM1LTkuNzIgOS4xOCAxMC41NGMtMTEuMDQuNS0xNS45Ny00LjI5LTE1LjUxLTE3LjE4Wm0xOC4yNiAxNi4xOWMtMS4wOC0xMy4xNCA1LjYzLTE5LjQxIDE5Ljg4LTIxLjc5LS4xNyAxNC43NC02LjU1IDIyLjkyLTE4Ljc1IDIyLjk4bDEyLjE0LTE0LjgxeiIvPgo8L3N2Zz4K" width="299" height="46" alt="#respirarte go"></a><button aria-label="Cerrar menú" class="nav-button" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><nav id="drawer-nav" aria-label="Todas las secciones"></nav></div></dialog>
 <div id="feedback" role="status" aria-live="polite"></div>
+<a class="whatsapp" href="https://wa.me/595986298767" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp al 0986 298 767" title="WhatsApp · 0986 298 767">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+<path d="M4.1 28.4 6 22.2A12.1 12.1 0 1 1 10.3 26.5Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+<path fill="currentColor" d="M10.7 9.4c.4-.4.8-.5 1.3-.5h.8c.4 0 .6.3.8.7l1.3 3.1c.2.4.1.8-.2 1.2l-1 1.2c-.2.2-.2.4-.1.7 1 1.9 2.6 3.3 4.6 4.1.3.1.6.1.8-.2l1.3-1.7c.3-.4.6-.4 1-.2l3.1 1.5c.4.2.5.4.4.9-.1 1.2-.7 2.2-1.9 2.8-1.4.7-2.9.5-4.6-.1-3.6-1.3-6.7-4.1-8.6-7.4-1.1-2.1-.9-4.3 1-6.1Z" transform="translate(1 1) scale(.92)"/>
+</svg></a>
 <noscript>Activá JavaScript para leer esta edición de Respirarte.</noscript>
 </div>
 <script>
@@ -716,7 +734,7 @@ function draw(route,pos=0){
  else if(s){title=s;list(s,sorted.filter(a=>a.section===s))}
  else{active=current="inicio";home()}
  mark(active);refresh();
- document.title=title?title+" | Respirarte":"Respirarte | Noticias de Paraguay y el mundo";
+ document.title=title==="Respirarte"?title:title?title+" | Respirarte":"Respirarte | Noticias de Paraguay y el mundo";
  if(route!=="buscar")main.focus({preventScroll:true});
  window.scrollTo(0,pos);
 }
@@ -755,10 +773,16 @@ window.addEventListener("popstate",e=>{
  }
 });
 window.addEventListener("hashchange",()=>{const r=location.hash.slice(1)||"inicio";if(r!==current)draw(r)});
+const whatsapp=document.querySelector(".whatsapp");
 menu.addEventListener("click",()=>{
+ drawer.append(whatsapp);
  drawer.showModal();document.body.classList.add("locked");menu.setAttribute("aria-expanded","true");drawer.querySelector("[data-close]").focus()
 });
-drawer.addEventListener("close",()=>{document.body.classList.remove("locked");menu.setAttribute("aria-expanded","false")});
+drawer.addEventListener("close",()=>{
+ if(drawer.open)return;
+ id("respirarte").append(whatsapp);
+ document.body.classList.remove("locked");menu.setAttribute("aria-expanded","false")
+});
 drawer.addEventListener("click",e=>{if(e.target===drawer||e.target.closest("[data-close]"))drawer.close()});
 document.addEventListener("click",e=>{
  const href=e.target.closest("a")?.getAttribute("href");
